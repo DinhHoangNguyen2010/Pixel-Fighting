@@ -27,3 +27,12 @@ Mở http://localhost:3000 ở 2 tab trình duyệt: tab 1 bấm "Chơi online" 
 - Cài đặt trận (số hiệp, thời gian, hồi năng lượng) lấy theo máy host. Phím bấm của mỗi người theo cài đặt riêng của họ.
 - Trong trận online không có nút tạm dừng. Bấm ESC để rời trận.
 - Ai thoát thì phòng đóng; host sẽ quay lại màn chờ nếu khách thoát.
+
+## Lưu dữ liệu trên MongoDB Atlas
+Tài khoản, coin, trang phục và thành tích được lưu trong database `pixelclash`, collection `users`.
+1. Atlas → **Database Access**: tạo user (quyền đọc/ghi).
+2. Atlas → **Network Access**: thêm `0.0.0.0/0` (Render gói Free không có IP cố định).
+3. Atlas → **Connect → Drivers**: chép chuỗi kết nối, thay `<db_password>` bằng mật khẩu.
+4. Render → service → **Environment**: thêm `MONGODB_URI` = chuỗi đó. Không ghi chuỗi này vào mã nguồn hay đưa lên GitHub.
+
+Chạy trên máy: `MONGODB_URI="mongodb+srv://..." npm start`
