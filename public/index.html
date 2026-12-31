@@ -76,6 +76,8 @@ input[type=range]{accent-color:#ffd23f;width:12em}
       <button class="btn" id="bPickBot">🎯 Chọn đối thủ</button>
       <button class="btn" id="bSurv">⚔ Sinh tồn</button>
       <button class="btn" id="bTrain">🏋 Luyện tập</button>
+      <button class="btn" id="bSim">🤖 Xem AI đấu</button>
+      <button class="btn" id="bLab">📊 Đấu mô phỏng</button>
       <button class="btn" id="bStage">🗺 Sân đấu</button>
       <button class="btn" id="bStats">🏆 Thành tích</button>
       <button class="btn" id="bOnline">🌐 Chơi online</button>
@@ -95,6 +97,15 @@ input[type=range]{accent-color:#ffd23f;width:12em}
     <button class="btn sm" id="bOnBack">← Thoát</button>
   </div></div>
 
+  <div class="ov" id="lab"><div class="panel wide">
+    <h2>ĐẤU MÔ PHỎNG</h2>
+    <p>Chế độ <select id="labWho"></select> · Độ khó <select id="labDiff"><option value="easy">Dễ</option><option value="normal" selected>Thường</option><option value="hard">Khó</option><option value="hell">Địa ngục</option></select>
+    · Trận/cặp <select id="labN"><option>2</option><option selected>4</option><option>10</option><option>20</option></select>
+    · Tốc độ <select id="labSpd"><option value="1">1x</option><option value="4">4x</option><option value="12">12x</option><option value="40" selected>Tối đa</option></select></p>
+    <button class="btn" id="labGo">▶ Chạy</button> <button class="btn" id="labBack">← Menu</button>
+    <p>Đang chạy: bấm P hoặc Esc rồi thoát để dừng và xem bảng.</p>
+    <div id="labOut" style="overflow-x:auto"></div>
+  </div></div>
   <div class="ov" id="select"><div class="panel wide">
     <h2>CHỌN NHÂN VẬT</h2>
     <div class="tip">Bấm vào một nhân vật để vào trận (Cavalry sẽ chọn dạng trước) · CPU chọn ngẫu nhiên</div>
@@ -132,8 +143,8 @@ input[type=range]{accent-color:#ffd23f;width:12em}
       <h3>Nhân vật</h3>
       <ul>
         <li><em>FLAME</em> – dạng lửa của Frost (chọn ở thẻ Frost), nhanh hơn nhưng mỏng hơn. Có thanh Nhiệt: tăng khi đánh trúng (khoảng 1,1 lần sát thương, tối đa 12), khi chịu đòn (khoảng 0,8 lần, tối đa 9) và khi đỡ đòn (+5, đỡ hoàn hảo +6), Nhiệt cao thì đòn mạnh hơn (tối đa +10%), từ 80 trở lên đòn thường gây bỏng, đầy 100 thì Quá Nhiệt 4 giây (+5% sát thương nhưng mất 1,5 máu mỗi giây), xong Nhiệt về 30. Không đánh trúng 2,5 giây thì Nhiệt tự giảm. Chiêu F (−60): Hỏa Quyền, lao tới đấm; trúng thì nhấc địch bay lên, Flame bay theo và lơ lửng tạo từng cầu lửa quanh người. Nếu Nhiệt từ 60 trở lên, các cầu lửa gộp thành cầu lửa khổng lồ (Đại Viêm Giới) ném vào địch, tốn 60 Nhiệt, 12 sát thương và bỏng 3 giây. Không đủ Nhiệt thì ném lần lượt 4 cầu lửa nhỏ (2 sát thương mỗi quả) rồi châm lửa 2 giây. Hụt hoặc bị đỡ thì bị hở khoảng 0,5 giây.</li>
-        <li><em>FROST</em> – kiếm băng, cân bằng. Chiêu: 2 nhát chém băng liên tiếp, mỗi nhát gây sát thương và đóng băng bất động 0,8 giây. Có thanh Lạnh: tăng khi đánh trúng (khoảng 1,1 lần sát thương, tối đa 12), khi chịu đòn (khoảng 0,8 lần, tối đa 9) và khi đỡ đòn (+5, đỡ hoàn hảo +6); không đánh trúng hay bị đánh 2,5 giây thì giảm 12 mỗi giây; từ 80 trở lên đòn thường làm địch chậm 20%. Khi Lạnh từ 70 trở lên, F (tốn 70 Lạnh) biến thành Kỷ Nguyên Băng Giá: vùng băng rộng quanh chân kéo dài 4,5 giây, địch đứng lên là bị đóng băng 1 giây (một lần) và chậm 40% khi còn trên băng. E (tốn 70 Lạnh) biến thành cột băng cao: nhấc địch lên cao khoảng 96px trong 2,2 giây, cột vỡ thì địch rơi xuống chịu thêm 5 sát thương.</li>
-        <li><em>THE HUNTER</em> – thợ săn súng, máu mỏng, tốc độ khá. Đòn chính [W] bắn súng săn tầm trung: có 5 viên, mỗi phát tốn 1 viên, tự nạp 1 viên mỗi 0,9 giây, hết đạn thì phải chờ nạp. Viên cuối cùng gây thêm 4 sát thương. Chiêu F (tốn 50, hồi 5 giây): bắn tỉa một phát tầm xa, 18 sát thương. Đánh địch đang đứng trong khói +3 sát thương. Nội tại thanh HUNTED: đánh trúng địch thì thanh đầy dần; khi đầy, Hunter vào trạng thái săn mồi (chạy nhanh hơn 25%, vung súng nhanh hơn, nạp đạn nhanh gấp đôi, E và F hồi nhanh hơn) cho đến khi thanh tụt xuống 40; mỗi lần bị trúng đòn, thanh tụt theo sát thương nhận vào.</li>
+        <li><em>FROST</em> – kiếm băng, cân bằng. Chiêu F (hồi 2 giây): 2 nhát chém băng liên tiếp, mỗi nhát gây sát thương và đóng băng bất động 0,8 giây. Có thanh Lạnh: tăng khi đánh trúng (khoảng 1,1 lần sát thương, tối đa 12), khi chịu đòn (khoảng 0,8 lần, tối đa 9) và khi đỡ đòn (+5, đỡ hoàn hảo +6); không đánh trúng hay bị đánh 2,5 giây thì giảm 12 mỗi giây; từ 80 trở lên đòn thường làm địch chậm 20%. Khi Lạnh từ 70 trở lên, F (tốn 70 Lạnh) biến thành Kỷ Nguyên Băng Giá (hồi 5 giây): vùng băng rộng quanh chân kéo dài 4,5 giây, địch đứng lên là bị đóng băng 1 giây (một lần) và chậm 40% khi còn trên băng. E (tốn 70 Lạnh) biến thành cột băng cao: nhấc địch lên cao khoảng 96px trong 2,2 giây, cột vỡ thì địch rơi xuống chịu thêm 5 sát thương.</li>
+        <li><em>THE HUNTER</em> – thợ săn súng, máu mỏng, tốc độ khá. Đòn chính [W] bắn súng săn tầm trung: có 5 viên, mỗi phát tốn 1 viên, tự nạp 1 viên mỗi 0,9 giây, hết đạn thì phải chờ nạp. Viên cuối cùng gây thêm 4 sát thương. Chiêu F (tốn 50, hồi 5 giây): bắn tỉa một phát tầm xa, 18 sát thương. Đánh địch đang đứng trong khói +3 sát thương. Nội tại thanh HUNTED: đánh trúng địch thì thanh đầy dần; khi đầy, Hunter vào trạng thái săn mồi (chạy nhanh hơn 25%, vung súng nhanh hơn, nạp đạn nhanh gấp đôi, E và F hồi nhanh hơn) cho đến khi thanh tụt xuống 40; mỗi lần bị trúng đòn, thanh tụt theo sát thương nhận vào; 3 giây không gây sát thương thì thanh cũng tụt dần. Khi thanh HUNTED đạt 70% trở lên (vạch trắng trên thanh, nhấp nháy đỏ), F biến thành Thòng Lọng: dây thòng lọng kéo địch về phía Hunter dù đang đỡ đòn và choáng khoảng 2,4 giây, rồi một chiếc lồng sắt từ trên trời rơi xuống nhốt địch 2,6 giây (6 sát thương khi lồng đáp xuống). Dùng xong trừ 70 khỏi thanh HUNTED; chó săn cắn trúng cộng thêm 8. Chó săn hồi 15 giây.</li>
         <li><em>CAVALRY</em> – kỵ binh cầm dao, cực nhanh, máu giấy. Chiêu (tốn 40): gọi ngựa (nhảy được, không cúi được), đổi sang giáo đâm xa. Khi cưỡi ngựa, đánh trúng và bị đánh trúng đều tích <em>NỘ</em>; đầy nộ bấm F lần nữa (tốn 60) để lên <em>HEAVY CAVALRY</em> trong 6 giây: hồi 25% máu ngựa, giáp giảm 15% sát thương nhận, giáo đâm nhanh hơn. Hết giờ trở về ngựa thường và 30 giây sau mới lên lại được. Ngựa chết phải chờ 15 giây mới gọi lại.</li>
         <li><em>CAMEL RIDER</em> – dạng thứ hai của kỵ binh, bắt đầu trận ở dưới đất, bấm F (tốn 40) để gọi lạc đà. Chậm hơn Cavalry nhưng lạc đà máu trâu (70, ngựa của Cavalry chỉ 42) và dùng kiếm chém rất nhanh. Gây thêm sát thương lên Cavalry đang cưỡi ngựa (+15%) và Heavy Cavalry (+25%, bù lại giáp). Lạc đà chết thì đánh dưới đất và 15 giây sau mới gọi lại được.</li>
         <li><em>THUNDER</em> – tay không, đòn nhanh. Chiêu: hóa tia chớp lao xuyên qua đối thủ, gây sát thương và choáng (tốn 35). Trong lúc lao không bị đánh trúng.</li>
@@ -141,7 +152,7 @@ input[type=range]{accent-color:#ffd23f;width:12em}
         <li><em>Lướt rồi nhảy</em> – đang lướt dưới đất mà bấm ↑ là nhảy ngay, giữ đà lướt bay xa hơn; trên không vẫn lướt thêm được một lần nữa.</li>
         <li><em>Lướt trên không</em> – đang nhảy vẫn bấm Lướt (Space) được: lướt ngang lơ lửng, bất tử ngắn, mỗi lần nhảy lướt được 1 lần (tốn năng lượng như thường).</li>
         <li><em>DARK ARCHER</em> – cung thủ bóng tối, máu 70. Đòn chính bắn một mũi tên, nhịp bắn khá nhanh (khoảng 0,55 giây một mũi, tên bay rất nhanh). Cúi hoặc nhảy để né tên bắn thẳng. Đá dùng cung đẩy lùi. Chiêu (tốn 45): mưa tên 3 mũi ở 3 độ cao (thấp, giữa, cao). Nội tại ẩn: 10–15% né được mọi đòn đánh (hiện chữ MISS).</li>
-        <li><em>MAGICIAN</em> – pháp sư, mana 130, máu 65, không có đòn thường và không đỡ đòn kiểu thường. <em>Q</em> (giữ để tích, −5 mỗi quả, 0,27 giây/quả, tối đa 5; hồi 1 giây): thả phím để bắn hết. Dưới 3 quả bay thẳng, từ 3 quả tự đuổi theo địch. Trúng đòn chỉ mất 2 quả, số còn lại được giữ để tích tiếp hoặc bắn. <em>W</em> (−40, hồi 9 giây): thiên thạch rơi xuống chỗ đối thủ đang đứng, gây 11 sát thương; chạy ra khỏi vạch đỏ để né. <em>D</em> (−35, hồi 9 giây): hào quang miễn sát thương 1,5 giây. <em>F</em> (−90, hồi 18 giây): quỷ khổng lồ lao đến tóm địch ném vào tường, tồn tại 5 giây; lướt, nhảy hoặc đánh vỡ quỷ (40 máu) để thoát.</li>
+        <li><em>MAGICIAN</em> – Đánh trúng làm đầy thanh Phép; đầy thì [W] thành 5 thiên thạch giáng chéo, [F] tạo hố đen (lái bằng phím di chuyển) thay cho quỷ. pháp sư, mana 130, máu 65, không có đòn thường và không đỡ đòn kiểu thường. <em>Q</em> (giữ để tích, −16 mỗi quả, 0,27 giây/quả, tối đa 5; hồi 1 giây): thả phím để bắn hết. Dưới 3 quả bay thẳng, từ 3 quả tự đuổi theo địch. Trúng đòn chỉ mất 2 quả, số còn lại được giữ để tích tiếp hoặc bắn. <em>W</em> (−40, hồi 9 giây): thiên thạch rơi xuống chỗ đối thủ đang đứng, gây 13 sát thương; chạy ra khỏi vạch đỏ để né. <em>D</em> (−35, hồi 9 giây): hào quang miễn sát thương 1,5 giây. <em>F</em> (−90, hồi 18 giây): quỷ khổng lồ lao đến tóm địch ném vào tường, tồn tại 5 giây; lướt, nhảy hoặc đánh vỡ quỷ (40 máu) để thoát.</li>
         <li><em>VAMPIRE</em> – cầm lưỡi hái, chém xéo từ trên xuống (quét cả người đang cúi) và hút máu mỗi lần trúng đích. Chiêu (tốn 88): hóa dơi bay lên cao 2 giây (di chuyển trái/phải để canh vị trí), rồi lao xuống đập đất gây sát thương diện rộng. Khi hóa dơi (cả lúc bay lên lẫn lúc lao xuống) Vampire bất tử: miễn nhiễm mọi sát thương và hiệu ứng, không bị hủy chiêu, đòn và tên bay xuyên qua (dơi bay nhanh hơn và lao xuyên qua cả bệ đứng, ai đứng trên đường lao xuống kể cả trên bệ đều trúng đòn). Vòng đỏ dưới sàn báo vùng rơi; né, nhảy hoặc chạy ra khỏi vòng là tránh được, và sau cú đập anh ta bị hở một nhịp.</li>
       </ul>
     </div>
@@ -164,6 +175,7 @@ input[type=range]{accent-color:#ffd23f;width:12em}
     <h2>TẠM DỪNG</h2>
     <button class="btn" id="bResume">Tiếp tục</button>
     <button class="btn trb" id="bTrInf" style="display:none"></button>
+    <button class="btn trb" id="bTrCd" style="display:none"></button>
     <button class="btn trb" id="bTrBeh" style="display:none"></button>
     <button class="btn trb" id="bTrHit" style="display:none"></button>
     <button class="btn trb" id="bTrReset" style="display:none">Đặt lại vị trí</button>
@@ -216,11 +228,11 @@ input[type=range]{accent-color:#ffd23f;width:12em}
    ========================================================= */
 const W=480,H=270,GROUND=230,LEFT=22,RIGHT=458,GRAV=760,JUMP=290,PERFECT=.16;
 /* Bệ nhảy: chỉ đứng được từ phía trên (one-way), nhấn ↓ để rơi xuống */
-const PLAT=[{x0:44,x1:154,y:GROUND-48},{x0:326,x1:436,y:GROUND-48},{x0:176,x1:304,y:GROUND-96}];
+const PLAT=[{x0:44,x1:154,y:GROUND-48},{x0:326,x1:436,y:GROUND-48},{x0:176,x1:304,y:GROUND-96},{x0:196,x1:284,y:GROUND-48}];
 function platAt(x,y,drop){let b=null;if(!drop)for(const p of PLAT)if(x>=p.x0&&x<=p.x1&&p.y>=y-1&&(!b||p.y<b.y))b=p;return b}
 const REGEN={slow:6,normal:10,fast:15};
 const ARROW_SPD=580,ARROW_DMG=8,VOLLEY_DMG=5,SHOT_CD=.55;
-const MG={orb:5,orbTime:.27,orbHome:3,hole:40,boltDmg:11,shield:35,demon:90,fireCd:1,holeCd:9,shieldCd:9,demonCd:18,shieldT:1.5};
+const MG={orb:16,orbTime:.27,orbHome:3,hole:40,boltDmg:13,shield:35,demon:90,fireCd:1,holeCd:9,shieldCd:9,demonCd:18,shieldT:1.5};
 const FIRE_N=5,FIRE_DMG=5,FIRE_SPD=190,HOLE_T=2.6,HOLE_SPD=110,HOLE_R=38,HOLE_DMG=18,SUCK_T=.5;
 const DEM_SPD=120,DEM_HP=40,DEM_LIFE=5,DEM_GRAB=.7,DEM_DMG=12,DEM_WALL=10,DEM_THROW=800;
 const MET_WARN=.7,MET_R=20,BAT_T=2,BAT_ALT=80,SLAM_R=48,SLAM_DMG=12;
@@ -320,7 +332,7 @@ const SFX={
 const NET={on:false,role:null,ws:null,code:'',myChar:null,peerChar:null,peerHere:false,evq:[],lastSend:0,gh:{l:0,r:0,u:0,d:0,b:0},gedges:[],lastIn:'',lastInT:0,rounds:2,got:false,err:''};
 const isHost=()=>NET.on&&NET.role==='host', isGuest=()=>NET.on&&NET.role==='guest';
 function qev(a){if(NET.evq.length<300)NET.evq.push(a)}
-function sfx(n){if(isHost())qev(['s',n]);if(AC&&SFX[n])SFX[n]()}
+function sfx(n){if(G.lab&&+$('labSpd').value>4)return;if(isHost())qev(['s',n]);if(AC&&SFX[n])SFX[n]()}
 const CHORD=[{r:55,a:[220,261.6,329.6]},{r:43.65,a:[174.6,220,261.6]},{r:65.41,a:[261.6,329.6,392]},{r:49,a:[196,246.9,293.7]}];
 function musicTick(){
   if(!AC||G.paused||S.music<=0)return;
@@ -343,7 +355,7 @@ const CHARS={
       special:{fires:[.22,.52],rc:.28}
     },
     stat:{hp:1,spd:.65},
-    desc:'Kiếm sĩ băng, cân bằng và ổn định. Càng đánh trúng càng lạnh (thanh Lạnh). Chiêu [F] (−40): chém băng 2 phát đóng băng 0,8 giây; đủ Lạnh thì thành Kỷ Nguyên Băng Giá, tạo vùng băng quanh chân. Đủ Lạnh thì [E] thành cột băng cao nhấc địch lên không.'},
+    desc:'Kiếm sĩ băng, cân bằng và ổn định. Càng đánh trúng càng lạnh (thanh Lạnh). Chiêu [F] (−40, hồi 2s): chém băng 2 phát đóng băng 0,8 giây; đủ Lạnh thì thành Kỷ Nguyên Băng Giá, tạo vùng băng quanh chân. Đủ Lạnh thì [E] thành cột băng cao nhấc địch lên không.'},
   flame:{id:'flame',name:'FLAME',variantOf:'frost',maxhp:75,spd:82,cost:60,
     pal:{gi:'#d8402a',pants:'#3a1a1a',band:'#ffb040',skin:'#f1c9a0',hair:'#ff7a20'},
     pal2:{gi:'#8a2fd8',pants:'#2a1040',band:'#ff7ad8',skin:'#f1c9a0',hair:'#ffb0e8'},
@@ -363,7 +375,7 @@ const CHARS={
       special:{fires:[.5],rc:.4}
     },
     stat:{hp:.62,spd:.84},
-    desc:'Thợ săn súng. Đòn chính [W]: bắn súng săn tầm trung, mỗi phát tốn 1 viên (5 viên, nạp lại 1 viên mỗi 0,9 giây), viên cuối +4 sát thương. [F] (−50, hồi 5s): bắn tỉa tầm xa, 18 sát thương. [E] (−20, hồi 10s): thả chó săn cắn địch. Địch đang đỡ sẽ bị vỡ giáp, choáng 1,2 giây và bị đánh dấu 5 giây; đạn bắn trúng địch bị đánh dấu phát nổ, sát thương ×1,2. Thanh HUNTED đầy thì chạy nhanh, bắn nhanh, hồi chiêu nhanh; bị trúng đòn thì thanh tụt.'},
+    desc:'Thợ săn súng. Đòn chính [W]: bắn súng săn tầm trung, mỗi phát tốn 1 viên (5 viên, nạp lại 1 viên mỗi 0,9 giây), viên cuối +4 sát thương. [F] (−50, hồi 5s): bắn tỉa tầm xa, 18 sát thương. [E] (−20, hồi 15s): thả chó săn cắn địch. Địch đang đỡ sẽ bị vỡ giáp, choáng 1,2 giây và bị đánh dấu 5 giây; đạn bắn trúng địch bị đánh dấu phát nổ, sát thương ×1,2. Thanh HUNTED đầy thì chạy nhanh, bắn nhanh, hồi chiêu nhanh; bị trúng đòn hoặc 3 giây không gây sát thương thì thanh tụt.'},
   noble:{id:'noble',name:'CAVALRY',maxhp:75,spd:100,cost:40,rage:true,mountName:'HORSE',
     pal:{gi:'#7a2f8a',pants:'#2a1a3a',band:'#ffd23f',skin:'#f1c9a0',hair:'#2a1a1a'},
     pal2:{gi:'#a82f2f',pants:'#3a1a1a',band:'#ffffff',skin:'#c68a5e',hair:'#e8d8a0'},
@@ -435,7 +447,7 @@ const CHARS={
       special:{fires:[.3],rc:.2}
     },
     stat:{hp:.64,spd:.74},
-    desc:'Pháp sư mana vượt trội (130), nhưng máu giấy (50) và không đỡ đòn thường. [Q] giữ để tích cầu lửa (−5 mỗi quả, tối đa 5), thả để bắn; từ 3 quả trở lên sẽ đuổi theo. [W] −40: gọi thiên thạch rơi xuống chỗ đối thủ, gây 13 sát thương. [D] −35: khiên phép miễn sát thương ngắn. [F] −90: quỷ khổng lồ tóm địch ném vào tường.'},
+    desc:'Pháp sư mana vượt trội (130), nhưng máu giấy (65) và không đỡ đòn thường. [Q] giữ để tích cầu lửa (−16 mỗi quả, tối đa 5), thả để bắn; từ 3 quả trở lên sẽ đuổi theo. Đánh trúng làm đầy thanh Phép; đầy thì [W] thành 5 thiên thạch giáng chéo, [F] tạo hố đen (lái bằng phím di chuyển) thay cho quỷ. [W] −40: gọi thiên thạch rơi xuống chỗ đối thủ, gây 13 sát thương. [D] −35: khiên phép miễn sát thương ngắn. [F] −90: quỷ khổng lồ tóm địch ném vào tường.'},
   vampire:{id:'vampire',name:'VAMPIRE',maxhp:85,spd:82,cost:88,steal:{punch:2,kick:1,slam:4},
     pal:{gi:'#2a1030',pants:'#1a1020',band:'#c0102a',skin:'#e8e0f0',hair:'#14101c'},
     pal2:{gi:'#1a2a5a',pants:'#101830',band:'#ff9d2e',skin:'#d8d0e8',hair:'#e8e8f0'},
@@ -473,7 +485,7 @@ let P1,P2,P3=null,P4=null,projectiles=[],monsters=[],particles=[],floats=[],hole
 const held=new Set();
 
 function mkFighter(x,face,ch,pal,isAI){
-  return {x,y:GROUND,gy:GROUND,floor:GROUND,plat:null,dropT:0,vx:0,vy:0,face,ch,maxhp:ch.maxhp,hp:ch.maxhp,hpTrail:ch.maxhp,en:ch.enMax||100,orbs:0,cdE:0,slowUntil:0,slowMul:0,poisonUntil:0,poisonNext:0,burnUntil:0,burnNext:0,heat:0,heatT:0,ammo:ch.ammoMax||0,ammoT:0,prey:0,hunt:false,lastShell:false,smokeUntil:0,cold:0,coldT:0,pot:'purple',djv:0,iaT:-9,ovUntil:0,hq:0,hqT:0,fo:0,fg:0,hqN:0,hqY:0,poisonBonus:false,markUntil:0,linkUntil:0,vmarkUntil:0,wHitT:-9,blinkUntil:0,rootUntil:0,eDashT:0,eHit:false,eT:99,eAir:false,eDone:false,cdQ:0,cdW:0,cdD:0,cdF:0,brkUntil:0,hmUntil:0,shield:0,blkPrev:false,castDur:0,state:'idle',t:0,anim:0,stun:0,inv:0,flash:0,
+  return {x,y:GROUND,gy:GROUND,floor:GROUND,plat:null,dropT:0,vx:0,vy:0,face,ch,maxhp:ch.maxhp,hp:ch.maxhp,hpTrail:ch.maxhp,en:ch.enMax||100,orbs:0,cdE:0,slowUntil:0,slowMul:0,poisonUntil:0,poisonNext:0,burnUntil:0,burnNext:0,heat:0,heatT:0,ammo:ch.ammoMax||0,ammoT:0,fury:0,cageUntil:0,pullT:0,pullX:0,pullHx:0,pullHy:0,prey:0,preyT:0,magic:0,magicLock:0,dealt:0,focus:null,chain:0,chainT:0,hunt:false,lastShell:false,smokeUntil:0,cold:0,coldT:0,pot:'purple',djv:0,iaT:-9,ovUntil:0,hq:0,hqT:0,fo:0,fg:0,hqN:0,hqY:0,poisonBonus:false,markUntil:0,linkUntil:0,vmarkUntil:0,wHitT:-9,blinkUntil:0,rootUntil:0,eDashT:0,eHit:false,eT:99,eAir:false,eDone:false,cdQ:0,cdW:0,cdD:0,cdF:0,brkUntil:0,hmUntil:0,shield:0,blkPrev:false,castDur:0,state:'idle',t:0,anim:0,stun:0,inv:0,flash:0,
     blockStart:-9,hitDone:false,fired:0,pal,isAI,lowTxt:-9,mounted:false,horseHp:0,horseCd:0,rage:0,heavy:0,heavyCd:0,dodgeDur:.2,dash:0,dashHit:false,shotCd:0,
     inp:{left:false,right:false,up:false,down:false,block:false,punch:-1,kick:-1,special:-1,skill:-1,dodge:-1},
     ai:{cd:.6,mv:0,mvUntil:0,navUntil:0,blockUntil:0,upUntil:0,crouchUntil:0}};
@@ -481,8 +493,29 @@ function mkFighter(x,face,ch,pal,isAI){
 const fighters=()=>P3?[P1,P2,P3,P4]:[P1,P2];
 const TEAM=f=>(f===P1||f===P3)?0:1;
 function foesOf(f){const t=TEAM(f);return fighters().filter(x=>TEAM(x)!==t&&x.state!=='ko')}
+// Chủ lực = địch gây nhiều sát thương nhất trong hiệp. Chỉ đổi mục tiêu khi người khác hơn rõ rệt.
+const CARRY_MARGIN=10,CARRY_NEAR=50,CARRY_FAR=150;
+function carryTarget(f){
+  const foes=foesOf(f);if(foes.length<2)return null;
+  let best=foes.reduce((a,x)=>x.dealt>a.dealt?x:a);
+  const cur=f.focus;
+  if(cur&&foes.includes(cur)&&best.dealt<cur.dealt+CARRY_MARGIN)best=cur;
+  if(best.dealt<CARRY_MARGIN)return null;   // chưa rõ ai là chủ lực: đánh người gần nhất
+  f.focus=best;
+  // đứa khác đang áp sát mà chủ lực ở xa: xử đứa áp sát trước
+  if(Math.abs(best.x-f.x)>CARRY_FAR&&foes.some(x=>x!==best&&Math.abs(x.x-f.x)<CARRY_NEAR&&Math.abs(x.y-f.y)<40))return null;
+  return best;
+}
+// Bot Dễ/Thường để hơi ngơ: chỉ Khó và Địa ngục mới biết tìm chủ lực, cứu người chơi
+const smartBot=()=>S.difficulty==='hard'||S.difficulty==='hell';
 function foeOf(f,px){   // kẻ địch còn sống gần nhất (px: gần một toạ độ x thay vì gần f)
   const t=TEAM(f),ax=px===undefined?f.x:px;let best=null,bd=1e9;
+  // đồng đội máy: ưu tiên đánh địch đang áp sát người chơi
+  if(px===undefined&&smartBot()&&P3&&f===P3&&P1.state!=='ko'){
+    for(const x of fighters()){if(TEAM(x)===t||x.state==='ko'||Math.abs(x.y-P1.y)>50)continue;const d=Math.abs(x.x-P1.x);if(d<100&&d<bd){bd=d;best=x}}
+    if(best)return best;
+  }
+  if(px===undefined&&smartBot()&&f.isAI&&G.two&&!NET.on){const c=carryTarget(f);if(c)return c}
   for(const x of fighters()){if(TEAM(x)===t||x.state==='ko')continue;const d=Math.abs(x.x-ax)+(px===undefined?Math.abs(x.y-f.y)*.5:0);if(d<bd){bd=d;best=x}}
   return best||(t===0?P2:P1);
 }
@@ -520,7 +553,7 @@ function endRound(){
   if(G.reason==='TIME')sfx('ding');
 }
 function showResult(me){
-  if(!G.training&&!G.two)recMatch((me?P2:P1).ch.id,G.wins[me]>G.wins[1-me],G.wins[me]===G.wins[1-me],NET.on?'online':S.difficulty);
+  if(!G.training&&!G.two&&!G.sim)recMatch((me?P2:P1).ch.id,G.wins[me]>G.wins[1-me],G.wins[me]===G.wins[1-me],NET.on?'online':S.difficulty);
   const w0=G.wins[me],w1=G.wins[1-me],win=w0>w1,draw=w0===w1;
   const A=me?P2:P1,B=me?P1:P2;
   $('resTitle').textContent=draw?'HÒA!':win?'BẠN THẮNG!':'BẠN THUA!';
@@ -534,6 +567,7 @@ function showResult(me){
 function afterRound(){
   if(G.sv&&!NET.on){svRound();return}
   if(G.wins[0]>=S.rounds||G.wins[1]>=S.rounds){
+    if(G.lab){labResult();return}
     G.phase='matchend';showResult(0);
   }else{G.round++;startRound()}
 }
@@ -550,13 +584,18 @@ function healF(f,amt){
   f.hp=Math.min(f.maxhp,f.hp+amt);
   float(f.x,f.y-(f.mounted?62:54),'+'+amt,'#ff6b8a');fx(f.x,f.y-24,'#ff2a4a',8,70);sfx('drain');
 }
-function slam(f,o){
+// Vampire F: mỗi địch trúng tối đa 1 lần cho cả cú lao và cú đập; hồi máu chỉ 1 lần
+function diveStrike(f,e){
+  if(!resolveHit(f,e,SLAM_DMG,170,.5,f.x,'proj'))return false;
+  f.diveList.push(e);
+  if(lastReal){e.vmarkUntil=T+4;if(!f.diveHealed){f.diveHealed=true;healF(f,f.ch.steal.slam)}}
+  return true;
+}
+function slam(f){
   f.state='slam';f.t=0;f.vx=0;f.vy=0;
   sfx('quake');G.shake=.35;fx(f.x,f.y-3,'#b89a7a',20,150);fx(f.x,f.y-3,'#6a2a8a',14,120);
-  if(!f.diveHit&&o.state!=='ko'&&o.y>=o.floor-8&&Math.abs(o.y-f.y)<14&&Math.abs(o.x-f.x)<hurtW(o)+SLAM_R){
-    if(resolveHit(f,o,SLAM_DMG,170,.5,f.x,'proj')&&lastReal){healF(f,f.ch.steal.slam);o.vmarkUntil=T+4}
-  }
-  for(const m of monsters)if(m.owner===o&&!m.dead&&Math.abs(m.x-f.x)<SLAM_R+12)damageMonster(m,SLAM_DMG);
+  for(const e of foesOf(f))if(!f.diveList.includes(e)&&e.y>=e.floor-8&&Math.abs(e.y-f.y)<14&&Math.abs(e.x-f.x)<hurtW(e)+SLAM_R)diveStrike(f,e);
+  for(const m of monsters)if(TEAM(m.owner)!==TEAM(f)&&!m.dead&&Math.abs(m.x-f.x)<SLAM_R+12)damageMonster(m,SLAM_DMG);
 }
 function dismount(d){
   d.mounted=false;d.horseHp=0;d.horseCd=mountCdOf(d);d.rage=0;
@@ -593,6 +632,16 @@ function gaugeGain(f,amt){   // Nhiệt (Flame) / Lạnh (Frost): tăng khi đá
     if(f.heat>=100&&T>=f.ovUntil){f.ovUntil=T+4;float(f.x,f.y-66,'OVERHEAT','#ffffff');sfx('heavy');fx(f.x,f.y-24,'#ffffff',16,140)}
   }else if(f.ch.id==='frost'){f.cold=Math.min(100,f.cold+amt);f.coldT=T}
 }
+// Sinh tồn: đòn 2 liên tiếp chỉ choáng 60%, đòn 3 thì bứt phá
+const CHAIN_GAP=1.5,CHAIN_MUL=[1,.6],BURST_INV=.8,BURST_R=90,BURST_KB=260,BURST_STUN=.5;
+function svBurst(d){
+  d.chain=0;d.state='idle';d.t=0;d.stun=0;d.inv=BURST_INV;d.hitDone=false;d.fired=0;d.vx=0;d.brkUntil=0;
+  for(const e of foesOf(d)){
+    if(batImmune(e)||Math.abs(e.x-d.x)>BURST_R||Math.abs(e.y-d.y)>60)continue;
+    e.state='hit';e.t=0;e.stun=BURST_STUN;e.vx=(e.x>=d.x?1:-1)*BURST_KB;e.vy=Math.min(e.vy,-90);e.hitDone=false;e.fired=0;e.dash=0;
+  }
+  float(d.x,d.y-(d.mounted?66:56),'BỨT PHÁ!','#7affff');fx(d.x,d.y-24,'#7affff',26,190);fx(d.x,d.y-24,'#ffffff',12,130);sfx('shield');G.shake=.3;
+}
 function resolveHit(a,d,dmg,kb,stun,px,kind,freeze){
   lastReal=false;
   if(d.state==='ko'||d.inv>0||batImmune(d))return false;
@@ -610,7 +659,7 @@ function resolveHit(a,d,dmg,kb,stun,px,kind,freeze){
       if(kind==='melee'){a.state='hit';a.t=0;a.stun=.55;a.vx=-dir*90;a.hitDone=true;a.flash=.1;a.fired=0;a.dash=0;a.inv=0}
       sfx('perfect');G.hitstop=.09;G.shake=.1;return true;
     }
-    takeDamage(d,dmg*.15);gaugeGain(d,5);d.vx=dir*45;fx(hx,hy,'#9fe7ff',6,70);sfx('block');G.hitstop=.04;
+    takeDamage(d,dmg*.15);gaugeGain(d,5);if(a.ch&&a.ch.id==='hunter')a.preyT=T;d.vx=dir*45;fx(hx,hy,'#9fe7ff',6,70);sfx('block');G.hitstop=.04;
     if(d.hp<=0)knockout(d,dir);
     return true;
   }
@@ -620,9 +669,11 @@ function resolveHit(a,d,dmg,kb,stun,px,kind,freeze){
   if(d.ch.rage&&d.mounted&&d.heavy<=0)d.rage=Math.min(100,d.rage+dmg*RAGE_TAKE);
   if(a.ch&&a.ch.rage&&a.mounted&&a.heavy<=0)a.rage=Math.min(100,a.rage+dmg*RAGE_DEAL);
   dmgSrc=a;takeDamage(d,dmg);dmgSrc=null;
+  {const src=a.ch?a:a.owner;if(src)src.dealt+=dmg;
+   if(src&&src.ch.id==='magician'&&T>=src.magicLock)src.magic=Math.min(100,src.magic+dmg*MAGIC_GAIN)}   // ghi công để AI tìm chủ lực
   gaugeGain(d,Math.min(9,dmg*.8));   // chịu đòn cũng tăng Nhiệt/Lạnh
   if(d.ch.id==='hunter'&&d.prey>0)d.prey=Math.max(0,d.prey-dmg*2.5);   // bị trúng đòn: thanh Hunted tụt
-  if(a.ch&&a.ch.id==='hunter'&&d.state!=='ko')a.prey=Math.min(100,a.prey+Math.min(14,dmg*1.3));
+  if(a.ch&&a.ch.id==='hunter'&&d.state!=='ko'){a.preyT=T;a.prey=Math.min(100,a.prey+Math.min(14,dmg*1.3))}
   if(a.ch&&a.ch.id==='flame'&&d.state!=='ko'){
     gaugeGain(a,Math.min(12,dmg*1.1));
     if(kind==='melee'&&a.heat>=80&&!freeze&&a.state!=='special')igniteF(d,2);
@@ -632,6 +683,11 @@ function resolveHit(a,d,dmg,kb,stun,px,kind,freeze){
     if(kind==='melee'&&a.cold>=80&&!freeze)applySlow(d,.2,.8);
   }
   if(freeze&&T<(d.frzImm||0))freeze=0;
+  if(G.sv&&!NET.on&&d===P1&&d.hp>0&&(freeze||(!wasFrozen&&!armored))){
+    d.chain=T>d.chainT?1:d.chain+1;d.chainT=T+CHAIN_GAP;
+    if(d.chain>CHAIN_MUL.length){d.flash=.12;svBurst(d);return true}
+    stun*=CHAIN_MUL[d.chain-1];if(freeze)freeze*=CHAIN_MUL[d.chain-1];
+  }
   if(freeze){
     d.frzImm=T+freeze+FRZ_IMMUNE;
     d.orbs=Math.max(0,d.orbs-2);d.state='frozen';d.t=0;d.stun=freeze;d.vx=0;d.fired=0;d.hitDone=false;
@@ -677,6 +733,9 @@ function spawnMon(f){
   monsters.push({x,y:fl,vy:0,floor:fl,plat:pl,dropT:0,jx:0,owner:f,hp:MON_HP,life:MON_LIFE,face:f.x<tg.x?1:-1,state:'walk',t:0,cd:.6,hitDone:false,flash:0,anim:0,dead:false});
   sfx('summon');fx(x,fl-14,'#8a4fe0',22,110);fx(x,fl-14,'#6dff9a',10,90);
 }
+const PREY_IDLE=3,PREY_DECAY=6;   // Hunted: sau 3s không gây sát thương thì tụt 6/s
+const FROST_F_CD=2,ICEAGE_CD=5,HUNTER_E_CD=15,FURY_NEED=70,CAGE_FALL=.3,CAGE_HOLD=2.6,PULL_T=.35;
+let fangs=[];
 const HOUND_HP=24,HOUND_LIFE=6,HOUND_SPD=170,HOUND_DMG=7,HOUND_BREAK_DMG=4,HOUND_STUN=1.2,MARK_T=5,MARK_MULT=1.2;
 function spawnHound(f){
   for(const m of monsters)if(m.kind==='hound'&&m.owner===f)m.dead=true;
@@ -684,12 +743,24 @@ function spawnHound(f){
   monsters.push({kind:'hound',x,y:f.y,vy:0,floor:f.floor,plat:f.plat||null,dropT:0,jx:0,owner:f,hp:HOUND_HP,life:HOUND_LIFE,face:f.face,state:'walk',t:0,cd:.2,hitDone:false,flash:0,anim:0,dead:false});
   sfx('summon');fx(x,f.y-8,'#c8a050',14,90);float(x,f.y-34,'CHO SAN!','#ffd23f');
 }
+function noosePull(f,e){
+  f.prey=Math.max(0,f.prey-FURY_NEED);
+  const tx=clampX(f.x+f.face*38);
+  e.state='hit';e.t=0;e.stun=2.4;e.vx=0;e.hitDone=false;e.fired=0;e.dash=0;e.flash=.15;
+  e.pullX=tx;e.pullT=PULL_T;e.pullHx=f.x;e.pullHy=f.y-28;
+  newZone(f,'cage',tx,e.floor,{delay:PULL_T,cy:-220,landed:false});
+  sfx('shatter');G.hitstop=.08;G.shake=.2;fx(e.x,e.y-26,'#e8c890',12,120);
+  float(e.x,e.y-(e.mounted?66:56),'BI KEO!','#ffd23f');
+}
+function addFangs(d){fangs.push({x:d.x,y:d.y-hurtH(d)*.55,t0:T,s:d.x>=0?1:1})}
 function houndBite(m,d){
   if(d.state==='ko'||d.inv>0||batImmune(d))return false;
   if(d.state!=='block'){
     const ok=resolveHit(m,d,HOUND_DMG,80,.3,m.x,'proj');
+    if(ok){addFangs(d);if(m.owner)(m.owner.preyT=T,m.owner.prey=Math.min(100,m.owner.prey+8))}
     return ok;
   }
+  addFangs(d);if(m.owner)(m.owner.preyT=T,m.owner.prey=Math.min(100,m.owner.prey+8));
   // địch đỡ đòn: chó cắn vỡ giáp
   takeDamage(d,HOUND_BREAK_DMG);
   d.state='hit';d.t=0;d.stun=HOUND_STUN;d.brkUntil=T+HOUND_STUN;d.hmUntil=T+MARK_T;
@@ -718,6 +789,21 @@ function castFire(f,n){   // đủ MG.orbHome quả thì tự dẫn đường, �
   }
   sfx('fire');fx(f.x,f.y-52,'#ff9a2a',12,90);
 }
+// Thanh Phép: đầy 100 thì W thành mưa thiên thạch, F thành hố đen (dùng xong về 0)
+const MAGIC_GAIN=2.5,MAGIC_LOCK=3,RAIN_N=5,RAIN_DMG=7,RAIN_VX=300,RAIN_VY=600;
+function useMagic(f){if(f.magic<100)return false;f.magic=0;f.magicLock=T+MAGIC_LOCK;return true}
+function castRain(f){
+  const o=foeOf(f),side=o.x>=f.x?1:-1,fall=(o.floor+60)/RAIN_VY;
+  for(let i=0;i<RAIN_N;i++){
+    const tx=clampX(o.x+(i-2)*34*side);
+    projectiles.push({type:'meteor',x:tx-side*RAIN_VX*fall,tx,y:-60,vx:side*RAIN_VX,vy:RAIN_VY,owner:f,t:-i*.14,dmg:RAIN_DMG,freeze:0,kb:90,stun:.3,gy:o.floor});
+  }
+  float(f.x,f.y-66,'METEOR RAIN!','#ffb02a');sfx('fire');sfx('quake');
+}
+function castHole(f){
+  holes.push({x:clampX(f.x+f.face*40),y:f.y-30,owner:f,state:'seek',t:0,st:0,life:HOLE_T});
+  float(f.x,f.y-66,'HỐ ĐEN!','#b06aff');sfx('hole');G.shake=.2;
+}
 function castMeteor(f){   // thiên thạch rơi từ trời xuống chỗ đối thủ đang đứng
   const o=foeOf(f);
   projectiles.push({type:'meteor',x:o.x,y:-60,vx:0,vy:1000,owner:f,t:0,dmg:MG.boltDmg,freeze:0,kb:170,stun:.45,gy:o.floor});
@@ -733,10 +819,10 @@ function mageCast(f,want,lowMsg,blkEdge){
   if(want('kick')&&(f.orbs>0||need(f.cdQ,MG.orb,'Q'))){
     if(!f.orbs){f.en-=MG.orb;f.orbs=1}
     f.state='charge';f.t=(f.orbs-1)*MG.orbTime;f.vx=0;sfx('fire');return true}
-  if(want('punch')&&need(f.cdW,holeCost(f),'W')){f.en-=holeCost(f);f.cdW=MG.holeCd;f.state='cast';f.castDur=.35;f.t=0;f.vx=0;castMeteor(f);return true}
+  if(want('punch')&&need(f.cdW,holeCost(f),'W')){f.en-=holeCost(f);f.cdW=MG.holeCd;f.state='cast';f.castDur=.35;f.t=0;f.vx=0;if(useMagic(f))castRain(f);else castMeteor(f);return true}
   if(blkEdge&&f.shield<=0&&need(f.cdD,MG.shield,'D')){f.en-=MG.shield;f.cdD=MG.shieldCd;f.shield=MG.shieldT;sfx('shield');float(f.x,f.y-60,'AURA','#ffe66b');fx(f.x,f.y-24,'#9fe8ff',14,110)}
   if(want('skill')&&need(f.cdE,ESK.magician.cost,'E')){beginSkill(f);return true}
-  if(want('special')&&need(f.cdF,demonCost(f),'F')){f.en-=demonCost(f);f.cdF=MG.demonCd;f.state='cast';f.castDur=.6;f.t=0;f.vx=0;castDemon(f);return true}
+  if(want('special')&&need(f.cdF,demonCost(f),'F')){f.en-=demonCost(f);f.cdF=MG.demonCd;f.t=0;f.vx=0;if(useMagic(f)){f.state='channel';castHole(f)}else{f.state='cast';f.castDur=.6;castDemon(f)}return true}
   return false;
 }
 function startMonAtk(m,tg){
@@ -756,7 +842,7 @@ function updateHoles(dt){
       let ix=0,iy=0;
       if(me.state==='channel'){ix=(me.inp.right?1:0)-(me.inp.left?1:0);iy=(me.inp.down?1:0)-(me.inp.up?1:0)}
       h.x=Math.max(LEFT,Math.min(RIGHT,h.x+ix*HOLE_SPD*dt));h.y=Math.max(30,Math.min(GROUND-4,h.y+iy*HOLE_SPD*dt));
-      if(tg.state!=='ko'&&tg.inv<=0&&!(tg.shield>0)&&tg.state!=='dodge'){
+      if(tg.state!=='ko'&&!batImmune(tg)&&tg.inv<=0&&!(tg.shield>0)&&tg.state!=='dodge'){
         const cy=tg.y-hurtH(tg)*.5;
         if(Math.hypot(tg.x-h.x,cy-h.y)<HOLE_R){h.state='suck';h.st=0;h.cap=tg;sfx('hole');fx(h.x,h.y,'#b06aff',14,100)}
       }
@@ -783,7 +869,7 @@ function updateHoles(dt){
 const ESK={
   frost:{name:'BĂNG TRỤ',cost:20,cd:7,su:.14,total:.42},
   flame:{name:'PHƯỢNG HOÀNG',cost:20,cd:8,su:.14,total:.4},
-  hunter:{name:'CHÓ SĂN',cost:20,cd:10,su:.15,total:.45},
+  hunter:{name:'CHÓ SĂN',cost:20,cd:HUNTER_E_CD,su:.15,total:.45},
   noble:{name:'XUNG PHONG',cost:20,cd:10,su:.10,ac:.26,total:.55,reach:70},
   camel:{name:'LỐC CÁT',cost:20,cd:10,su:.14,total:.45},
   thunder:{name:'DỊCH CHỚP',cost:20,cd:8,su:.06,total:.36},
@@ -875,6 +961,21 @@ function groundedAt(d,p){return d.state!=='ko'&&d.y>=d.floor-10&&Math.abs(d.floo
 function updateZone(p,d,dt){
   const o=p.owner;
   if(o.state==='ko'){p.dead=true;return}
+  if(p.kind==='cage'){
+    const tt=p.t-p.delay;
+    if(tt<0){p.cy=-220;return}
+    if(!p.landed){
+      p.cy=-220*(1-Math.min(1,tt/CAGE_FALL));
+      if(tt>=CAGE_FALL){
+        p.landed=true;p.cy=0;sfx('quake');sfx('shatter');G.shake=.4;fx(p.x,p.y-6,'#cfd8ea',16,150);fx(p.x,p.y-6,'#ffffff',8,110);
+        if(d.state!=='ko'&&!batImmune(d)&&Math.abs(d.x-p.x)<28&&d.y>=d.floor-34){
+          takeDamage(d,6);o.preyT=T;d.cageUntil=T+CAGE_HOLD;d.flash=.12;float(d.x,d.y-(d.mounted?66:56),'NHOT LAI!','#cfd8ea');
+          if(d.hp<=0)knockout(d,o.x<=d.x?1:-1);
+        }else{p.t=p.delay+CAGE_FALL+CAGE_HOLD-.4}
+      }
+    }else if(tt>=CAGE_FALL+CAGE_HOLD){p.dead=true}
+    return;
+  }
   if(p.kind==='pillar'){
     if(!p.fired&&p.t>=p.delay){
       p.fired=true;sfx('quake');G.shake=.15;fx(p.x,p.y-8,'#bfeaff',16,150);fx(p.x,p.y-8,'#ffffff',8,110);
@@ -984,7 +1085,7 @@ function canSpecial(f){
     if(f.mounted)return 'MOUNTED';
     if(f.horseCd>0)return 'CAMEL '+Math.ceil(f.horseCd)+'s';
   }
-  if((id==='flame'||id==='hunter')&&f.cdF>0)return 'F '+Math.ceil(f.cdF)+'s';
+  if((id==='flame'||id==='hunter'||id==='frost')&&f.cdF>0)return 'F '+Math.ceil(f.cdF)+'s';
   if(f.en<f.ch.cost)return 'LOW EN';
   return true;
 }
@@ -1001,6 +1102,9 @@ function fireSpecial(f){
     sfx('ice');fx(f.x+f.face*18,f.y-26,'#bfeaff',8,90);
   }else if(id==='flame'){
     f.hq=1;f.hqT=0;f.vx=f.face*340;sfx('thrust');vfx('thrust',f.x,f.y-26,f.face);fx(f.x+f.face*12,f.y-26,'#ff8a3a',12,120);
+  }else if(id==='hunter'&&f.prey>=FURY_NEED){
+    projectiles.push({type:'noose',x:f.x+f.face*16,y:f.y-28,vx:f.face*820,owner:f,t:0,maxT:.5,dmg:0,kb:0,stun:0,freeze:0,hx:f.x,hy:f.y-28});
+    sfx('thrust');fx(f.x+f.face*20,f.y-28,'#e8c890',8,100);float(f.x,f.y-66,'THONG LONG!','#ffd23f');
   }else if(id==='hunter'){
     projectiles.push({type:'slug',x:f.x+f.face*22,y:f.y-28,vx:f.face*950,owner:f,t:0,maxT:.7,dmg:18,kb:230,stun:.5,freeze:0});
     sfx('heavy');sfx('quake');G.shake=.18;fx(f.x+f.face*26,f.y-28,'#ffe08a',10,140);fx(f.x+f.face*26,f.y-28,'#ffffff',5,100);
@@ -1076,6 +1180,10 @@ function flameFist(f,o,dt){
 function updateFighter(f,o,dt){
   const inp=f.inp,ch=f.ch;
   if(f.hq>0&&f.state!=='special')f.hq=0;
+  if(f.state!=='ko'){
+    if(T<f.cageUntil){f.vx=0;f.state='hit';f.t=0;f.stun=.3;f.hitDone=false;f.fired=0;f.dash=0}
+    if(f.pullT>0){const k=Math.min(1,dt/Math.max(dt,f.pullT));f.x+=(f.pullX-f.x)*k;f.pullT-=dt;f.vx=0;if(f.pullT<=0)f.pullT=0}
+  }
   if(ch.ammoMax&&f.state!=='ko'&&f.ammo<ch.ammoMax){f.ammoT+=dt;if(f.ammoT>=(f.hunt?.45:.9)){f.ammoT=0;f.ammo++;if(!f.isAI)sfx('click')}}
   if(ch.id==='frost'&&T>f.coldT+2.5)f.cold=Math.max(0,f.cold-12*dt);
   if(ch.id==='flame'){
@@ -1086,6 +1194,7 @@ function updateFighter(f,o,dt){
     }
   }
   if(ch.id==='hunter'){
+    if(f.prey>0&&T>f.preyT+PREY_IDLE)f.prey=Math.max(0,f.prey-PREY_DECAY*dt);
     if(!f.hunt&&f.prey>=100&&f.state!=='ko'){f.hunt=true;float(f.x,f.y-66,'HUNTED!','#ff7a3a');fx(f.x,f.y-24,'#ff7a3a',16,130);sfx('thrust')}
     else if(f.hunt&&(f.prey<=40||f.state==='ko')){f.hunt=false;float(f.x,f.y-62,'HẾT SĂN','#cfc9ff')}
     if(f.hunt){f.cdE=Math.max(0,f.cdE-dt*.5);f.cdF=Math.max(0,f.cdF-dt*.6);if(f.state==='punch'||f.state==='kick')f.t+=dt*.5}
@@ -1126,15 +1235,15 @@ function updateFighter(f,o,dt){
     f.y=f.batY0+(f.batTop-f.batY0)*e;f.vy=0;
     f.face=o.x>=f.x?1:-1;
     f.vx=((inp.right?1:0)-(inp.left?1:0))*150;
-    if(f.t>=BAT_T){f.state='dive';f.t=0;f.vx=0;f.vy=900;f.diveHit=false}
+    if(f.t>=BAT_T){f.state='dive';f.t=0;f.vx=0;f.vy=900;f.diveList=[];f.diveHealed=false}
   }
   else if(st==='dive'){
     f.vx=0;
     // lao xuyên bệ: ai đứng trên đường rơi (kể cả trên bệ) đều bị trúng
-    if(!f.diveHit&&o.state!=='ko'&&Math.abs(o.x-f.x)<hurtW(o)+14&&f.y>=o.y-hurtH(o)&&f.y-14<=o.y){
-      if(resolveHit(f,o,SLAM_DMG,170,.5,f.x,'proj')){f.diveHit=true;if(lastReal){healF(f,f.ch.steal.slam);o.vmarkUntil=T+4}sfx('quake');fx(f.x,f.y-10,'#ff2a4a',12,120)}
+    for(const e of foesOf(f))if(!f.diveList.includes(e)&&Math.abs(e.x-f.x)<hurtW(e)+14&&f.y>=e.y-hurtH(e)&&f.y-14<=e.y){
+      if(diveStrike(f,e)){sfx('quake');fx(f.x,f.y-10,'#ff2a4a',12,120)}
     }
-    if(f.y>=f.floor-.01)slam(f,o)
+    if(f.y>=f.floor-.01)slam(f)
   }
   else if(st==='slam'){f.vx=0;if(f.t>=.5){f.state='idle';f.t=0}}
   else if(st==='charge'){   // giữ [Q] để tích thêm, thả ra là bắn hết
@@ -1220,7 +1329,7 @@ function updateFighter(f,o,dt){
       if(r===true){
         f.en-=specialCost(f);acted=true;
         if(ch.id==='vampire'){f.state='bat';f.t=0;f.vx=0;f.batY0=f.y;f.batTop=f.floor-BAT_ALT;sfx('bat');fx(f.x,f.y-24,'#6a2a8a',18,110);fx(f.x,f.y-24,'#ff2a4a',6,90)}
-        else{f.state='special';f.t=0;f.fired=0;if(ch.id==='flame')f.cdF=FLAME_F_CD;if(ch.id==='hunter')f.cdF=HUNTER_F_CD}
+        else{f.state='special';f.t=0;f.fired=0;if(ch.id==='flame')f.cdF=FLAME_F_CD;if(ch.id==='hunter')f.cdF=HUNTER_F_CD;if(ch.id==='frost')f.cdF=f.cold>=COLD_NEED?ICEAGE_CD:FROST_F_CD}
       }
       else lowMsg(r);
     }
@@ -1471,7 +1580,7 @@ function aiSpecial(f,dist){
   let ok=false;
   if(id==='frost')ok=(f.cold>=COLD_NEED?dist<125:(dist>60&&dist<230))&&Math.random()<P.special+.15;
   else if(id==='flame'){const o=foeOf(f);ok=dist>40&&dist<150&&o.y>=o.floor-6&&Math.random()<P.special+.15}
-  else if(id==='hunter')ok=dist>40&&dist<320&&Math.random()<P.special+.2;
+  else if(id==='hunter')ok=f.prey>=FURY_NEED?(dist>50&&dist<300):(dist>40&&dist<320&&Math.random()<P.special+.2);
   else if(id==='noble')ok=f.mounted?(dist<170&&Math.random()<.5):Math.random()<.6+P.special*.5;
   else if(id==='camel')ok=Math.random()<.7;
   else if(id==='thunder')ok=dist>45&&dist<190&&Math.random()<P.special+.2;
@@ -1534,10 +1643,10 @@ function aiThink(f,o){
   const ooff=o.mounted?14:6;
   const oWindup=!!oa&&o.state!=='special'&&o.t<oa.su+oa.ac;
   const oRecover=!!oa&&(o.state==='special'?o.t>=oa.fires[oa.fires.length-1]:o.t>=oa.su+oa.ac);
-  const met=projectiles.find(p=>p.type==='meteor'&&p.owner===o&&Math.abs(f.x-p.x)<hurtW(f)+MET_R+6);
+  const met=projectiles.find(p=>p.type==='meteor'&&p.owner===o&&Math.abs(f.x-(p.tx===undefined?p.x:p.tx))<hurtW(f)+MET_R+6);
   if(met&&rnd()<P.dodge+.4){const d=(f.x>=met.x?1:-1)*(o.x>f.x?1:-1);ai.mv=f.x<LEFT+30||f.x>RIGHT-30?1:d;ai.mvUntil=T+.3;return}
   // incoming projectile
-  const fb=projectiles.find(p=>p.owner===o&&(f.x-p.x)*p.vx>0&&Math.abs(f.x-p.x)<115);
+  const fb=projectiles.find(p=>p.owner===o&&p.type!=='meteor'&&(f.x-p.x)*p.vx>0&&Math.abs(f.x-p.x)<115);
   if(fb){
     const r=rnd();
     if(r<P.dodge+.1&&f.en>=20){approach(.12);inp.dodge=T}
@@ -1646,8 +1755,8 @@ function step(rdt){
   }
   if(playing){
     const k=S.keys,i=P1.inp;
-    i.left=held.has(k.left);i.right=held.has(k.right);i.up=held.has(k.up);i.down=held.has(k.down);i.block=held.has(k.block);i.kickHeld=held.has(k.kick);
-    if(isHost())netApplyGuest(P2);else if(G.training)dummyFrame(P2,dt);else{for(const f of fighters())if(f!==P1)aiFrame(f,foeOf(f),dt)}
+    if(!G.sim){i.left=held.has(k.left);i.right=held.has(k.right);i.up=held.has(k.up);i.down=held.has(k.down);i.block=held.has(k.block);i.kickHeld=held.has(k.kick);}
+    if(isHost())netApplyGuest(P2);else if(G.training)dummyFrame(P2,dt);else{for(const f of fighters())if(f!==P1||G.sim)aiFrame(f,foeOf(f),dt)}
   }
   if(ph==='roundend'){for(const f of fighters())clearInp(f)}
   if(dt>0){
@@ -1665,9 +1774,15 @@ function step(rdt){
       p.t+=dt;
       const d=foeOf(p.owner,p.x);
       if(p.zone){updateZone(p,d,dt);continue}
+      if(p.type==='noose'){
+        p.x+=p.vx*dt;p.hx=p.owner.x;p.hy=p.owner.y-28;
+        if(d.state!=='ko'&&!batImmune(d)&&Math.abs(p.x-d.x)<hurtW(d)+8&&p.y>d.y-hurtH(d)-8&&p.y<d.y+8){noosePull(p.owner,d);p.dead=true;continue}
+        if(p.t>=p.maxT||p.x<LEFT-20||p.x>RIGHT+20){p.dead=true;float(p.x,p.y-10,'HUT','#9a94d8')}
+        continue;
+      }
       if(p.type==='meteor'){   // chờ cảnh báo xong rồi mới lao xuống
         if(p.t<MET_WARN)continue;
-        p.y+=p.vy*dt;
+        p.y+=p.vy*dt;p.x+=p.vx*dt;
         if(d.state!=='ko'&&Math.abs(p.x-d.x)<hurtW(d)+MET_R&&p.y>d.y-hurtH(d)&&p.y-p.vy*dt<d.y&&resolveHit(p.owner,d,p.dmg,p.kb,p.stun,p.x,'proj',0))p.dead=true;
         if(!p.dead&&p.y>=p.gy){for(const m of monsters)if(m.owner===d&&!m.dead&&Math.abs(p.x-m.x)<monHW(m)+MET_R)damageMonster(m,p.dmg);p.dead=true}
         if(p.dead){fx(p.x,Math.min(p.y,p.gy)-4,'#ff7a2a',22,150);fx(p.x,p.gy-3,'#b89a7a',12,110);G.shake=.2;sfx('quake')}
@@ -1717,10 +1832,10 @@ const LN=(x0,y0,x1,y1,c,w)=>{const n=Math.max(1,Math.abs(x1-x0),Math.abs(y1-y0))
 const bg=document.createElement('canvas');bg.width=W;bg.height=H;
 /* ---------- sân đấu ---------- */
 const STAGES=[
-  {id:'city',name:'Thành phố đêm',plat:[[44,154,48],[326,436,48],[176,304,96]]},
-  {id:'desert',name:'Sa mạc hoàng hôn',plat:[[70,170,50],[310,410,50]]},
-  {id:'snow',name:'Đỉnh núi tuyết',plat:[[30,130,44],[190,290,88],[350,450,44],[216,264,132]]},
-  {id:'lava',name:'Hang dung nham',plat:[[150,330,50]]}
+  {id:'city',name:'Thành phố đêm',plat:[[44,154,48],[326,436,48],[176,304,96],[196,284,48]]},
+  {id:'desert',name:'Sa mạc hoàng hôn',plat:[[70,170,50],[310,410,50],[195,285,50]]},
+  {id:'snow',name:'Đỉnh núi tuyết',plat:[[30,130,44],[190,290,88],[350,450,44],[216,264,132],[150,200,44],[280,330,44]]},
+  {id:'lava',name:'Hang dung nham',plat:[[150,330,50],[40,120,50],[360,440,50]]}
 ];
 const STAGE_COL={
   city:{fl:['#523a70','#8a6bb4','#3d2b57','#2a1c40'],pl:['#d8c8ff','#7a5aa8','#3d2b57','#5a3f86','#9a7ac8','#2a1c40']},
@@ -2229,8 +2344,41 @@ function drawStatus(f){
     ctx.globalAlpha=.4;R(x-18,Math.round(fy-hh*.55)-1,36,1,'#c58aff');ctx.globalAlpha=1;
   }
 }
+function drawRope(x0,y0,x1,y1,loop){
+  const n=14;ctx.fillStyle='#c8a868';
+  for(let i=0;i<=n;i++){const k=i/n,sag=Math.sin(k*Math.PI)*5;R(Math.round(x0+(x1-x0)*k),Math.round(y0+(y1-y0)*k+sag),2,2,i%2?'#c8a868':'#8a6a3a')}
+  if(loop){const cx=Math.round(x1),cy=Math.round(y1);for(let a=0;a<12;a++){const an=a/12*Math.PI*2;R(Math.round(cx+Math.cos(an)*9),Math.round(cy+Math.sin(an)*9),2,2,'#e8c890')}R(cx-2,cy-11,4,3,'#6a4a2a')}
+}
+function drawFangs(){
+  fangs=fangs.filter(g=>T-g.t0<.55);
+  for(const g of fangs){
+    const age=T-g.t0,k=Math.min(1,age/.14),x=Math.round(g.x),y=Math.round(g.y);
+    const al=age<.3?1:Math.max(0,1-(age-.3)/.25);
+    const gap=Math.round(20*(1-k))+2;
+    ctx.globalAlpha=al;
+    // hàm trên và hàm dưới: 6 chiếc răng nanh tam giác khép lại
+    for(let i=-3;i<=3;i++){
+      const tx=x+i*5,big=(i===-3||i===3)?7:5;
+      for(let j=0;j<big;j++){const w=Math.max(1,Math.round((1-j/big)*4));R(tx-(w>>1),y-gap-j+(big-1),w,1,j>big-3?'#ff4a4a':'#ffffff')}
+      for(let j=0;j<big;j++){const w=Math.max(1,Math.round((1-j/big)*4));R(tx-(w>>1),y+gap+j-(big-1),w,1,j>big-3?'#ff4a4a':'#f0f0f0')}
+    }
+    R(x-18,y-gap-7,36,2,'#d8d0c0');R(x-18,y+gap+6,36,2,'#d8d0c0');
+    if(k>=1){ctx.globalAlpha=al*.55;R(x-16,y-2,32,3,'#ff2a2a');ctx.globalAlpha=al;R(x-10,y-1,20,1,'#ffffff')}
+    ctx.globalAlpha=1;
+  }
+}
 function drawZone(p){
   const x=Math.round(p.x),y=Math.round(p.y);
+  if(p.kind==='cage'){
+    if(p.t<p.delay)return;
+    const tt=p.t-p.delay,cy=Math.round(p.cy||0),w=22,h=66,top=y-h+cy;
+    if(tt>CAGE_FALL+CAGE_HOLD-.5&&Math.floor(T*16)%2)return;
+    R(x-w,top,w*2+2,4,'#6a748a');R(x-w,top,w*2+2,1,'#cfd8ea');R(x-w,y-4+cy,w*2+2,4,'#6a748a');R(x-w,y-4+cy,w*2+2,1,'#aab4c8');
+    for(let b=0;b<=6;b++){const bx=x-w+Math.round(b*w*2/6);R(bx,top+4,3,h-8,'#9aa4b8');R(bx,top+4,1,h-8,'#e8eef8');R(bx+2,top+4,1,h-8,'#4a5268')}
+    R(x-w,top+22,w*2+2,2,'#6a748a');R(x-w,top+44,w*2+2,2,'#6a748a');
+    R(x-3,top-5,6,5,'#4a5268');R(x-2,top-8,4,3,'#aab4c8');
+    return;
+  }
   if(p.kind==='iceage'){
     const k=Math.min(1,p.t/.3),R0=Math.round(115*k),fade=p.t>3.8?(Math.floor(T*14)%2?.45:.8):.85;
     ctx.globalAlpha=fade;
@@ -2353,9 +2501,10 @@ function drawHUD(){
     drawBar(ex,28,ew,5,ep,ep,f.ch.mage?'#c58aff':(f.en>=sc?'#3fd0ff':'#2a7a9a'),flip);
     if(!f.ch.mage)R(flip?Math.round(W-14-ew*sc/100)-1:14+Math.round(ew*sc/100),28,1,5,'#fff');
     if(f.ch.ammoMax){for(let i=0;i<f.ch.ammoMax;i++){const px=flip?W-14-(i+1)*9+2:14+i*9;R(px,35,7,5,'#000');R(px+1,36,5,3,i<f.ammo?(f.ammo===1?'#ff7a3a':'#ffd23f'):'#3a3358')}}
-    if(f.ch.ammoMax){const bx0=flip?W-14-ew:14+f.ch.ammoMax*9+2,bw0=ew-f.ch.ammoMax*9-2;drawBar(bx0,36,bw0,4,f.prey,f.prey,f.hunt?(Math.floor(performance.now()/110)%2?'#ffffff':'#ff7a3a'):'#c8802a',flip)}
+    if(f.ch.ammoMax){const bx0=flip?W-14-ew:14+f.ch.ammoMax*9+2,bw0=ew-f.ch.ammoMax*9-2;const rd=f.prey>=FURY_NEED&&!f.hunt;drawBar(bx0,36,bw0,4,f.prey,f.prey,f.hunt?(Math.floor(performance.now()/110)%2?'#ffffff':'#ff7a3a'):rd?(Math.floor(performance.now()/110)%2?'#ffffff':'#ff3a3a'):'#c8802a',flip);R(flip?Math.round(W-14-bw0*FURY_NEED/100)-1:bx0+Math.round(bw0*FURY_NEED/100),36,1,4,'#fff')}
     if(f.ch.id==='frost'){const cp=f.cold;drawBar(ex,35,ew,4,cp,cp,cp>=COLD_NEED?'#e8ffff':'#4fb0ff',flip)}
     if(f.ch.id==='flame'){const hp=f.heat;drawBar(ex,35,ew,4,hp,hp,T<f.ovUntil?'#ffffff':hp>=80?'#ff9a3a':'#ff5a1a',flip)}
+    if(f.ch.mage){const full=f.magic>=100;drawBar(flip?W-14-83:14,41,83,3,f.magic,f.magic,full?(Math.floor(performance.now()/110)%2?'#ffffff':'#d070ff'):'#7a4fd8',flip)}
     if(f.ch.mage){
       const defs=[['cdQ',MG.fireCd,MG.orb,'#ff9a2a'],['cdW',MG.holeCd,MG.hole,'#b06aff'],['cdD',MG.shieldCd,MG.shield,'#7fe8ff'],['cdF',MG.demonCd,MG.demon,'#ff4a4a']];
       defs.forEach((d,i)=>{const px=flip?W-14-(i+1)*17+2:14+i*17,cd=f[d[0]],ready=cd<=0&&f.en>=d[2];R(px,36,15,4,'#000');R(px+1,37,13,2,'#2a2140');R(px+1,37,Math.round(13*(1-cd/d[1])),2,ready?d[3]:'#6a748a')});
@@ -2367,7 +2516,7 @@ function drawHUD(){
       const eE=ESK[f.ch.id],okE=f.cdE<=0&&f.en>=eE.cost,okF=canSpecial(f)===true;
       const bx=flip?W-14-ew-4-17:14+ew+4,bx2=flip?bx-19:bx+19;
       const ico=(x,lab,ok,col)=>{R(x,26,17,10,'#000');R(x+1,27,15,8,ok?col:'#3a3358');txt(lab,x+9,28,6,ok?'#1a1030':'#8a84b8','center')};
-      ico(bx,f.cdE>0?String(Math.ceil(f.cdE)):'E',okE,'#7affc8');ico(bx2,((f.ch.id==='flame'||f.ch.id==='hunter')&&f.cdF>0)?String(Math.ceil(f.cdF)):'F',okF,'#ffd23f');
+      ico(bx,f.cdE>0?String(Math.ceil(f.cdE)):'E',okE,'#7affc8');ico(bx2,((f.ch.id==='flame'||f.ch.id==='hunter'||f.ch.id==='frost')&&f.cdF>0)?String(Math.ceil(f.cdF)):'F',okF,'#ffd23f');
     }
     if(f.ch.id==='noble'||f.ch.mountHp){
       const nm=f.ch.mountName||'HORSE',mm=mountMax(f),mx=flip?W-14-70:14;
@@ -2428,7 +2577,9 @@ function render(){
   }
   for(const m of monsters)drawMonster(m);
   for(const f of fighters())if(T<f.hmUntil&&f.state!=='ko')drawMark(f);
+  for(const f of fighters())if(f.pullT>0&&f.state!=='ko')drawRope(f.pullHx,f.pullHy,f.x,f.y-hurtH(f)*.55,true);
   for(const h of holes)drawHole(h);
+  drawFangs();
   for(const p of projectiles){
     if(p.zone){drawZone(p);continue}
     const s=Math.sign(p.vx),x=Math.round(p.x),y=Math.round(p.y);
@@ -2439,9 +2590,10 @@ function render(){
       continue;
     }
     if(p.type==='meteor'){   // cảnh báo dưới chân (kiểu Vampire), sau đó đá rơi nhanh
-      const r=MET_R+8,wy=Math.round(p.gy);
-      ctx.globalAlpha=Math.floor(T*14)%2?.95:.4;R(x-r,wy-2,r*2,2,'#ff7a2a');R(x-r,wy-7,2,7,'#ff7a2a');R(x+r-2,wy-7,2,7,'#ff7a2a');ctx.globalAlpha=1;
-      if(p.t>=MET_WARN){R(x-10,y-10,20,20,'#8a3a1a');R(x-7,y-13,14,26,'#8a3a1a');R(x-5,y-5,10,10,'#ffb02a');R(x-7,y-28,14,16,'#ff5a1a');R(x-3,y-44,6,18,'#ff9a2a')}
+      const r=MET_R+8,wy=Math.round(p.gy),mx=Math.round(p.tx===undefined?p.x:p.tx);
+      ctx.globalAlpha=Math.floor(T*14)%2?.95:.4;R(mx-r,wy-2,r*2,2,'#ff7a2a');R(mx-r,wy-7,2,7,'#ff7a2a');R(mx+r-2,wy-7,2,7,'#ff7a2a');ctx.globalAlpha=1;
+      if(p.t>=MET_WARN&&p.vx){for(let k=3;k>0;k--)R(Math.round(x-p.vx*k*.025)-4,Math.round(y-p.vy*k*.025)-4,8,8,k>1?'#ff5a1a':'#ff9a2a');R(x-8,y-8,16,16,'#8a3a1a');R(x-4,y-4,8,8,'#ffb02a')}
+      else if(p.t>=MET_WARN){R(x-10,y-10,20,20,'#8a3a1a');R(x-7,y-13,14,26,'#8a3a1a');R(x-5,y-5,10,10,'#ffb02a');R(x-7,y-28,14,16,'#ff5a1a');R(x-3,y-44,6,18,'#ff9a2a')}
       continue}
     if(p.type==='giant'){
       for(let k=1;k<=7;k++){ctx.globalAlpha=.5-k*.06;drawOrb(Math.round(x-s*k*9),Math.round(y+Math.sin(T*16+k)*4),Math.max(6,26-k*3),k%2)}
@@ -2476,6 +2628,7 @@ function render(){
       R(x+s*9-1,y-1,3,3,'#fff');
       for(let i=0;i<3;i++)R(x-s*(8+i*6)+((T*40|0)%3),y-9+((i*7+(T*30|0))%18),1,2,'#fff');
       continue}
+    if(p.type==='noose'){drawRope(p.hx,p.hy,p.x,p.y,true);continue}
     if(p.type==='slug'){
       ctx.globalAlpha=.5;R(Math.round(x-s*40),y-1,40,3,'#ffd88a');ctx.globalAlpha=1;
       R(Math.round(x-s*22),y,22,1,'#ffffff');R(x-2,y-2,5,5,'#fff6c8');R(x-1,y-1,3,3,'#ffffff');continue}
@@ -2523,7 +2676,7 @@ function render(){
   ctx.globalAlpha=1;
   for(const t of floats)txt(t.s,Math.round(t.x),Math.round(t.y),7,t.col,'center');
   ctx.restore();
-  if(G.phase!=='menu'){drawHUD();drawBanner();if(G.training&&!NET.on)drawTrain();if(G.sv&&!NET.on)drawSv()}
+  if(G.phase!=='menu'){drawHUD();drawBanner();if(G.training&&!NET.on)drawTrain();if(G.lab)txt('MO PHONG '+(G.lab.done+1)+'/'+G.lab.total,W/2,H-9,6,'#ffd23f','center');if(G.sv&&!NET.on)drawSv()}
 }
 
 /* character select previews */
@@ -2543,7 +2696,9 @@ let last=0;
 function frame(ts){
   requestAnimationFrame(frame);
   const rdt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  if(isGuest())guestFrame(rdt);else if(!G.paused)step(rdt);
+  if(isGuest())guestFrame(rdt);else if(!G.paused){
+    if(G.lab){const n=+$('labSpd').value;for(let k=0;k<n&&G.lab;k++)step(1/60)}else step(rdt);
+  }
   if(NET.on)netSend(ts);
   if(P1&&P2)render();
   if($('select').classList.contains('on')||$('variant').classList.contains('on'))renderPreviews();
@@ -2551,7 +2706,7 @@ function frame(ts){
 requestAnimationFrame(frame);
 
 /* ---------- UI ---------- */
-const OVS=['menu','online','select','variant','guide','pause','settings','result','stats','perk','modesel'];
+const OVS=['lab','menu','online','select','variant','guide','pause','settings','result','stats','perk','modesel'];
 function showOv(id){OVS.forEach(o=>$(o).classList.toggle('on',o===id));if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
 function hideOv(){showOv('')}
 function renderKeyList(){
@@ -2560,12 +2715,12 @@ function renderKeyList(){
 const SHORT={
   frost:'Kiếm băng cân bằng. [F] −40: 2 nhát chém băng, mỗi nhát đóng băng 0,8 giây.',
   flame:'Kiếm lửa nhanh, mỏng hơn Frost. Đánh càng trúng càng nóng. [F] −60 (hồi 6s): Hỏa Quyền, trúng thì nhấc địch bay lên, tạo loạt cầu lửa ném vào; đủ Nhiệt thì thành cầu lửa khổng lồ.',
-  hunter:'Thợ săn súng. [W] bắn súng săn tầm trung (5 viên, tự nạp, viên cuối +4). [F] −50 (hồi 5s): bắn tỉa tầm xa 18 sát thương. [E] thả chó săn: cắn trúng địch đang đỡ thì vỡ giáp, choáng và đánh dấu; bắn trúng địch bị đánh dấu nổ ×1,2. Thanh HUNTED đầy thì nhanh hơn cả chạy lẫn bắn.',
+  hunter:'Thợ săn súng. [W] bắn súng săn tầm trung (5 viên, tự nạp, viên cuối +4). [F] −50 (hồi 5s): bắn tỉa tầm xa 18 sát thương. [E] thả chó săn: cắn trúng địch đang đỡ thì vỡ giáp, choáng và đánh dấu; bắn trúng địch bị đánh dấu nổ ×1,2. Thanh HUNTED ≥70%: [F] thành Thòng Lọng (kéo địch, nhốt lồng); đầy 100 thì nhanh hơn cả chạy lẫn bắn.',
   noble:'Kỵ binh: chọn Camel Rider (lạc đà, kiếm) hoặc Cavalry (ngựa, giáo, lên Heavy Cavalry khi đủ nộ).',
   camel:'Gọi lạc đà bằng [F] −40, chậm hơn nhưng lạc đà máu trâu, kiếm chém nhanh, khắc chế Cavalry (+15%, Heavy +25%).',
   cavalry:'Dao, cực nhanh. [F] −40: gọi ngựa, đổi sang giáo. Đủ nộ bấm F (−60): Heavy Cavalry 6 giây, hồi 25% máu ngựa, giáp 15%, giáo nhanh hơn. Hồi 30 giây.',
   thunder:'Tay không, đòn nhanh. [F] −35: hóa tia chớp lao xuyên qua địch, gây sát thương và choáng.',
-  magician:'Mana 130, hồi nhanh, máu giấy. giữ Q tích cầu lửa (−5 mỗi quả, tối đa 5), W −40 gọi thiên thạch, D −35 hào quang bảo vệ 1,5 giây, F −90 quỷ tóm ném vào tường.',
+  magician:'Mana 130, hồi nhanh, máu giấy. giữ Q tích cầu lửa (−16 mỗi quả, tối đa 5), W −40 gọi thiên thạch, D −35 hào quang bảo vệ 1,5 giây, F −90 quỷ tóm ném vào tường. Đánh trúng làm đầy thanh Phép; đầy thì [W] thành 5 thiên thạch giáng chéo, [F] tạo hố đen (lái bằng phím di chuyển) thay cho quỷ.',
   archer:'Cung tên, máu giấy. [W] bắn tên (nhịp chậm vừa), [F] −45: mưa tên 3 mũi. Né 10–15% đòn đánh (MISS).',
   vampire:'Lưỡi hái chém xéo, hút máu khi trúng. [F] −88: hóa dơi bay lên 2 giây rồi lao xuống đập đất. Khi là dơi thì bất tử, không bị hủy chiêu.',
   titan:'Máu trâu, rất chậm. [F] −40: đập đất, sóng xung kích chạy dưới sàn (nhảy để né). Đòn nhẹ không làm gián đoạn.'
@@ -2591,9 +2746,9 @@ const randomChar=()=>{const ids=Object.keys(CHARS);return ids[Math.floor(Math.ra
 const resolveChar=id=>id==='random'?randomChar():id;
 // pickBot: chế độ tự chọn đối thủ; botStep: đang chọn cho bot
 const PICK={pickBot:false,botStep:false,training:false,survival:false,me:'random',bot:'random',ally:'random',bot2:'random'};
-const twoOn=()=>!!S.two&&!NET.on&&!PICK.training;
+const twoOn=()=>!!S.two&&!NET.on&&!PICK.training&&!PICK.sim;
 /* ---------- chế độ luyện tập: bia tập đứng yên, không quái, không hết giờ ---------- */
-const TR={infEn:true,beh:0,sum:0,last:0,t:-9,trLast:0,hold:0,hit:false,combo:0,maxc:0,cdP:0};
+const TR={noCd:true,infEn:true,beh:0,sum:0,last:0,t:-9,trLast:0,hold:0,hit:false,combo:0,maxc:0,cdP:0};
 const TR_BEH=['Đứng yên','Đỡ đòn','Cúi','Nhảy liên tục','Phản công','Đỡ ngẫu nhiên'],TR_BEHA=['Dung yen','Do don','Cui','Nhay','Phan cong','Do ngau nhien'];
 function dummyFrame(f,dt){
   clearInp(f);
@@ -2613,8 +2768,11 @@ function trainTick(dt){
   P1.hp=P1.maxhp;P2.en=ENMAX(P2);
   if(P2.mounted&&P2.horseHp<mountMax(P2)&&T-TR.t>1.2)P2.horseHp=mountMax(P2);
   if(TR.infEn){
-    P1.en=ENMAX(P1);P1.cdE=P1.cdQ=P1.cdW=P1.cdD=0;if(P1.ch.id!=='flame'&&P1.ch.id!=='hunter')P1.cdF=0;P1.horseCd=0;P1.heavyCd=0;
+    P1.en=ENMAX(P1);
     if(P1.ch.rage&&P1.mounted&&P1.heavy<=0)P1.rage=100;
+  }
+  if(TR.noCd){   // hủy hồi chiêu: mọi chiêu dùng lại ngay
+    P1.cdE=P1.cdQ=P1.cdW=P1.cdD=0;P1.cdF=0;P1.horseCd=0;P1.heavyCd=0;
   }
 }
 function trainReset(){
@@ -2622,11 +2780,12 @@ function trainReset(){
 }
 function trainLabels(){
   $('bTrInf').textContent='Năng lượng vô hạn: '+(TR.infEn?'BẬT':'TẮT');
+  $('bTrCd').textContent='Hồi chiêu: '+(TR.noCd?'HỦY (dùng liên tục)':'TÍNH THỜI GIAN');
   $('bTrBeh').textContent='Hình nộm: '+TR_BEH[TR.beh];
   $('bTrHit').textContent='Hiện hitbox: '+(TR.hit?'BẬT':'TẮT');
 }
 function trainToggle(what){
-  if(what==='inf')TR.infEn=!TR.infEn;else if(what==='hit')TR.hit=!TR.hit;else TR.beh=(TR.beh+1)%TR_BEH.length;
+  if(what==='inf')TR.infEn=!TR.infEn;else if(what==='cd'){TR.noCd=!TR.noCd;if(TR.noCd){P1.cdE=P1.cdQ=P1.cdW=P1.cdD=P1.cdF=0}}else if(what==='hit')TR.hit=!TR.hit;else TR.beh=(TR.beh+1)%TR_BEH.length;
   sfx('click');trainLabels();
 }
 function drawTrain(){
@@ -2640,7 +2799,7 @@ function drawTrain(){
     ctx.strokeStyle='#ff5a5a';
     for(const p of projectiles){if(p.zone){ctx.strokeStyle='#ff9a3a';ctx.strokeRect(Math.round(p.x-(p.kind==='pillar'?26:p.kind==='puddle'?32:p.kind==='smoke'?44:p.kind==='whirl'?36:16))+.5,Math.round(p.y-14)+.5,(p.kind==='pillar'?52:p.kind==='puddle'?64:p.kind==='whirl'?72:32),14);ctx.strokeStyle='#ff5a5a'}else ctx.strokeRect(Math.round(p.x-4)+.5,Math.round(p.y-4)+.5,8,8)}
   }
-  txt('R: dat lai  T: hinh nom ('+TR_BEHA[TR.beh]+')  Y: nang luong ('+(TR.infEn?'BAT':'TAT')+')  H: hitbox ('+(TR.hit?'BAT':'TAT')+')',W/2,H-9,5,'#9a94d8','center');
+  txt('R: dat lai  T: hinh nom ('+TR_BEHA[TR.beh]+')  Y: nang luong ('+(TR.infEn?'BAT':'TAT')+')  U: hoi chieu ('+(TR.noCd?'HUY':'TINH')+')  H: hitbox ('+(TR.hit?'BAT':'TAT')+')',W/2,H-9,5,'#9a94d8','center');
 }
 
 function showSelect(botStep){
@@ -2651,7 +2810,7 @@ function showSelect(botStep){
 }
 function launch(){
   leaveSv();
-  G.training=!!PICK.training&&!NET.on;
+  G.training=!!PICK.training&&!NET.on;G.sim=!!PICK.sim&&!NET.on;
   G.playerChar=resolveChar(PICK.me);G.cpuChar=G.training?'thunder':resolveChar(PICK.bot);G.two=twoOn();G.allyChar=resolveChar(PICK.ally);G.cpu2Char=resolveChar(PICK.bot2);if(G.training){TR.sum=0;TR.last=0;TR.t=-9;TR.hold=0;TR.combo=0;TR.maxc=0}
   S.lastChar=G.playerChar;saveSettings();hideOv();
   if(PICK.survival&&!NET.on){G.training=false;startSurvival();return}
@@ -2758,8 +2917,47 @@ $('perkCards').addEventListener('click',e=>{
 });
 function refreshStageBtn(){const st=STAGES.find(x=>x.id===S.stage);$('bStage').textContent='🗺 Sân: '+(st?st.name:'Ngẫu nhiên')}
 refreshStageBtn();
+// Xem AI đấu: chọn 2 nhân vật rồi hai máy tự đánh (không tính vào thành tích)
+$('bSim').onclick=()=>{initAudio();sfx('click');PICK.pickBot=true;PICK.training=false;PICK.survival=false;PICK.sim=true;askMode('Xem AI đấu')};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#bStart,#bSurv,#bTrain,#bPickBot,#bOnline');if(b){PICK.sim=false;G.sim=false}},true);
+/* ---------- đấu mô phỏng: AI đấu hàng loạt, thống kê tỉ lệ thắng ---------- */
+function labNext(){
+  const L=G.lab;if(!L.queue.length){labEnd();return}
+  const [a,b]=L.cur=L.queue.shift();
+  G.sv=null;G.training=false;G.two=false;G.sim=true;G.playerChar=a;G.cpuChar=b;hideOv();startMatch();
+}
+function labResult(){
+  const L=G.lab,[a,b]=L.cur,[x,y]=G.wins;G.phase='matchend';L.done++;
+  const add=(me,op,r)=>{L.st[me][r]++;const h=L.h2h[me+'|'+op]||(L.h2h[me+'|'+op]=[0,0]);if(r<2)h[r]++};
+  add(a,b,x>y?0:x<y?1:2);add(b,a,y>x?0:y<x?1:2);labNext();
+}
+function labEnd(){
+  const L=G.lab;G.lab=null;G.sim=false;S.difficulty=L.oldDiff;G.phase='menu';newFighters();showOv('lab');
+  const tot=id=>L.st[id][0]+L.st[id][1]+L.st[id][2],rate=id=>tot(id)?L.st[id][0]/tot(id):0;
+  const ids=Object.keys(L.st).filter(tot).sort((a,b)=>rate(b)-rate(a)),nm=id=>CHARS[id].name;
+  $('labOut').innerHTML=`<p>Xong ${L.done}/${L.total} trận</p><table style="width:100%"><tr><th>Nhân vật</th><th>Tỉ lệ thắng</th><th>Thắng</th><th>Thua</th><th>Hòa</th></tr>`
+    +ids.map(i=>`<tr><td>${nm(i)}</td><td>${(rate(i)*100).toFixed(1)}%</td><td>${L.st[i][0]}</td><td>${L.st[i][1]}</td><td>${L.st[i][2]}</td></tr>`).join('')
+    +'</table><p>Đối đầu (thắng-thua của hàng ngang)</p><table style="font-size:.7em;white-space:nowrap"><tr><th></th>'+ids.map(i=>`<th>${nm(i)}</th>`).join('')+'</tr>'
+    +ids.map(a=>`<tr><th>${nm(a)}</th>`+ids.map(b=>{const h=L.h2h[a+'|'+b];return `<td>${h?h[0]+'-'+h[1]:'·'}</td>`}).join('')+'</tr>').join('')+'</table>';
+}
+$('bLab').onclick=()=>{
+  initAudio();sfx('click');
+  if(!$('labWho').options.length)$('labWho').innerHTML='<option value="">Tất cả cặp</option>'+Object.keys(CHARS).map(i=>`<option value="${i}">Solo: ${CHARS[i].name}</option>`).join('');
+  showOv('lab');
+};
+$('labBack').onclick=()=>{sfx('click');showOv('menu')};
+$('labGo').onclick=()=>{
+  const ids=Object.keys(CHARS),who=$('labWho').value,queue=[];
+  ids.forEach((a,i)=>ids.forEach((b,j)=>{
+    if(who?(a!==who||b===who):j<=i)return;
+    for(let m=0;m<+$('labN').value;m++)queue.push(m%2?[b,a]:[a,b]);   // đổi bên xen kẽ cho công bằng
+  }));
+  G.lab={queue,total:queue.length,done:0,cur:null,h2h:{},st:Object.fromEntries(ids.map(i=>[i,[0,0,0]])),oldDiff:S.difficulty};
+  NET.on=false;S.difficulty=$('labDiff').value;G.paused=false;labNext();
+};
 $('bTrain').onclick=()=>{initAudio();sfx('click');PICK.pickBot=false;PICK.training=true;PICK.survival=false;showSelect(false)};
 $('bTrInf').onclick=()=>trainToggle('inf');
+$('bTrCd').onclick=()=>trainToggle('cd');
 $('bTrBeh').onclick=()=>trainToggle('beh');
 $('bTrHit').onclick=()=>trainToggle('hit');
 $('bTrReset').onclick=()=>{trainReset();resume()};
@@ -2771,7 +2969,7 @@ $('bGuideBack').onclick=()=>{sfx('click');showOv(G.guideFrom==='pause'?'pause':'
 $('bSet1').onclick=()=>{initAudio();sfx('click');openSettings('menu')};
 $('bSet2').onclick=()=>{sfx('click');openSettings('pause')};
 $('bResume').onclick=()=>{sfx('click');resume()};
-$('bQuit').onclick=()=>{sfx('click');leaveSv();G.paused=false;G.phase='menu';newFighters();showOv('menu')};
+$('bQuit').onclick=()=>{sfx('click');if(G.lab){G.paused=false;labEnd();return}G.sim=false;leaveSv();G.paused=false;G.phase='menu';newFighters();showOv('menu')};
 $('bAgain').onclick=()=>{
   sfx('click');if(NET.on){hideOv();startMatch();return}
   launch();   // lựa chọn "Ngẫu nhiên" sẽ quay lại mỗi lần chơi
@@ -2800,11 +2998,11 @@ window.addEventListener('keydown',e=>{
     if(G.paused&&$('pause').classList.contains('on')){resume();e.preventDefault();return}
     if(!G.paused&&['intro','fight','roundend'].includes(G.phase)){pause();e.preventDefault();return}
   }
-  if(G.training&&!NET.on&&!G.paused&&G.phase==='fight'&&(e.code==='KeyR'||e.code==='KeyT'||e.code==='KeyY'||e.code==='KeyH')&&!Object.values(S.keys).includes(e.code)){
-    e.preventDefault();if(!e.repeat){if(e.code==='KeyR')trainReset();else trainToggle(e.code==='KeyY'?'inf':e.code==='KeyH'?'hit':'beh')}return;
+  if(G.training&&!NET.on&&!G.paused&&G.phase==='fight'&&(e.code==='KeyR'||e.code==='KeyT'||e.code==='KeyY'||e.code==='KeyH'||e.code==='KeyU')&&!Object.values(S.keys).includes(e.code)){
+    e.preventDefault();if(!e.repeat){if(e.code==='KeyR')trainReset();else trainToggle(e.code==='KeyY'?'inf':e.code==='KeyU'?'cd':e.code==='KeyH'?'hit':'beh')}return;
   }
   const playingUI=['intro','fight','roundend'].includes(G.phase)&&!G.paused;
-  if(!playingUI)return;
+  if(!playingUI||G.sim)return;   // đang xem AI đấu: không nhận phím điều khiển
   const k=S.keys;
   if(Object.values(k).includes(e.code)||e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();
   if(e.repeat)return;
