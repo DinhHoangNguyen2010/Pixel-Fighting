@@ -4,7 +4,8 @@ const crypto = require('crypto');
 let users = null;
 
 // chống gian lận coin (giá phải khớp với SKINS trong public/index.html)
-const PRICES = { gold: 150, snow: 250, shadow: 400, inferno: 700, legend: 1500 };
+const PRICES = { gold: 150, snow: 250, shadow: 400, inferno: 700, legend: 1500,
+  cap: 100, flower: 120, bow: 150, shades: 180, tophat: 200, horns: 250, crown: 300, cape: 350, halo: 500, stars: 800 };
 const EARN_PER_MIN = 150;   // coin tối đa hồi lại mỗi phút
 const EARN_MAX = 600;       // coin tối đa được cộng dồn một lần
 const IMPORT_MAX = 3000;    // coin tối đa khi chuyển tài khoản cũ lên
